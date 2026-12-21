@@ -1,0 +1,1 @@
+function a(r){let e=`ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789`,t=``;for(let n=0;n<r;n++){let o=Math.floor(Math.random()*62);t+=e[o]}return t}export{a as t};

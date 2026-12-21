@@ -1,0 +1,189 @@
+{
+  "app": {
+    "title": "Minesweeper",
+    "backToMenu": "← Menü",
+    "menu": "Menü",
+    "options": "Optionen",
+    "copy": "Kopieren",
+    "copied": "Kopiert!",
+    "random": "Zufällig",
+    "reset": "Zurücksetzen",
+    "seed": "Seed",
+    "mines": "Minen",
+    "fields": "Felder",
+    "size": "Größe",
+    "time": "Zeit",
+    "flag": "Flagge",
+    "flagOn": "Flagge an"
+  },
+  "menu": {
+    "badge": "Klassisch · Seeded · Endlos",
+    "subtitle": "Wähle eine Schwierigkeit für den sofortigen Start, erkunde die endlose Chunk-Welt oder konfiguriere dein eigenes Spielfeld.",
+    "playNow": "Jetzt spielen",
+    "customOptions": "Eigenes Spiel & Optionen",
+    "quickStart": "Schnellstart",
+    "noRecord": "Noch kein Rekord",
+    "best": "Best: {{ time }}",
+    "minesCount": "{{ count }} Minen",
+    "endlessBadge": "Neu · Chunk-Welt",
+    "endlessTitle": "Endlos-Modus",
+    "endlessDesc": "Unendliches Spielfeld mit nahtlosen 16×16-Chunks, Zoom & Pan. Erkunde so weit du kommst!",
+    "endlessBest": "Rekord: {{ count }} Felder",
+    "endlessNoBest": "Noch kein Rekord",
+    "endlessStart": "Endlos starten",
+    "stats": "Statistik",
+    "games": "Spiele",
+    "wins": "Siege",
+    "winRate": "Quote",
+    "controls": "Steuerung",
+    "ctrlReveal": "Feld aufdecken",
+    "ctrlRevealKey": "Linksklick",
+    "ctrlFlag": "Flagge setzen / entfernen",
+    "ctrlFlagKey": "Rechtsklick / F",
+    "ctrlChord": "Nachbarn öffnen (Chord)",
+    "ctrlChordKey": "Klick auf Zahl",
+    "ctrlRestart": "Neustart / Neuer Seed",
+    "ctrlRestartKey": "R / N"
+  },
+  "presets": {
+    "easy": {
+      "label": "Leicht",
+      "description": "Entspanntes Aufwärmen"
+    },
+    "medium": {
+      "label": "Mittel",
+      "description": "Der klassische Standard"
+    },
+    "hard": {
+      "label": "Schwer",
+      "description": "Für echte Profis"
+    },
+    "custom": {
+      "label": "Custom",
+      "description": "Eigene Werte"
+    }
+  },
+  "settings": {
+    "title": "Spiel-Generator",
+    "defaults": "Standardwerte",
+    "difficulty": "Schwierigkeit",
+    "boardSize": "Spielfeldgröße",
+    "width": "Breite (X)",
+    "height": "Höhe (Y)",
+    "mines": "Minen",
+    "modeCount": "Anzahl",
+    "modeDensity": "Dichte %",
+    "allowedMines": "Erlaubt: 1 bis {{ max }} Minen auf diesem Spielfeld.",
+    "densityResult": "Ergibt aktuell {{ count }} Minen auf {{ total }} Feldern.",
+    "seedHint": "Gleicher Seed = gleiches Feld",
+    "seedHintDynamic": "Seed + 1. Klick = gleiches Feld",
+    "seedPlaceholder": "Seed eingeben (leer = zufällig)",
+    "deterministicSeed": "Deterministischer Seed",
+    "deterministicSeedHint": "Minen liegen fest aus dem Seed (öffnet bei Schutz automatisch ein sicheres Startfeld)",
+    "firstClick": "Erster Klick",
+    "safety": {
+      "opening": {
+        "label": "3×3 Öffnung",
+        "hint": "Garantiert eine freie Startfläche (automatisch bei deterministischem Seed, sonst beim 1. Klick)"
+      },
+      "safe": {
+        "label": "Nur Feld sicher",
+        "hint": "Garantiert ein sicheres Startfeld (automatisch bei deterministischem Seed, sonst beim 1. Klick)"
+      },
+      "none": {
+        "label": "Klassisch",
+        "hint": "Startet komplett verdeckt – der 1. Klick kann eine Mine treffen"
+      }
+    },
+    "chording": "Chord-Klick",
+    "chordingHint": "Klick auf Zahl öffnet Nachbarn",
+    "flagLimit": "Flaggen-Limit",
+    "flagLimitHint": "Maximal so viele Flaggen wie Minen",
+    "startGame": "Spiel starten",
+    "savedLocally": "Einstellungen werden automatisch lokal gespeichert.",
+    "themeTitle": "Design & Theme",
+    "themeHint": "Gilt für Menü & Spielfeld"
+  },
+  "themes": {
+    "ember": {
+      "label": "Glut",
+      "description": "Dunkel & warm"
+    },
+    "ocean": {
+      "label": "Ozean",
+      "description": "Tiefsee & Cyan"
+    },
+    "forest": {
+      "label": "Wald",
+      "description": "Moos & Smaragd"
+    },
+    "classic": {
+      "label": "Klassik",
+      "description": "Hell & kontrastreich"
+    }
+  },
+  "preview": {
+    "title": "Vorschau",
+    "relaxed": "Entspannt",
+    "balanced": "Ausgewogen",
+    "challenging": "Fordernd",
+    "extreme": "Extrem"
+  },
+  "game": {
+    "retry": "Nochmal",
+    "newSeed": "Neuer Seed",
+    "replaySameSeed": "Gleicher Seed",
+    "retrySeed": "Nochmal (Seed)",
+    "newGame": "Neues Spiel",
+    "chordActive": "Chord aktiv",
+    "safetyOpening": "3×3 sicher",
+    "safetySafe": "1. Klick sicher",
+    "safetyNone": "Klassisch",
+    "flagModeHint": "Flaggen-Modus umschalten (Taste F)",
+    "wonTitle": "Gewonnen!",
+    "wonSubtitle": "Alle sicheren Felder wurden erfolgreich aufgedeckt.",
+    "newRecord": "Neuer Rekord!",
+    "lostTitle": "Mine getroffen!"
+  },
+  "endless": {
+    "title": "Endlos-Modus",
+    "revealed": "Aufgedeckt",
+    "flags": "Flaggen",
+    "chunks": "Chunks",
+    "mistakes": "Fehler",
+    "zoom": "Zoom",
+    "center": "Zentrieren",
+    "chunkBorders": "Chunk-Raster",
+    "density": "Dichte",
+    "densityRelaxed": "Entspannt (12%)",
+    "densityNormal": "Normal (16%)",
+    "densityHard": "Schwer (20%)",
+    "newWorld": "Neue Welt",
+    "resetWorld": "Welt zurücksetzen",
+    "coords": "Pos: {{ x }}, {{ y }}",
+    "best": "Rekord: {{ count }}",
+    "hint": "Ziehen zum Verschieben · Mausrad zum Zoomen · Rechtsklick für Flagge",
+    "hitMineTitle": "Mine in der endlosen Welt getroffen!",
+    "hitMineSubtitle": "Du hast {{ count }} Felder aufgedeckt (Fehler: {{ mistakes }}).",
+    "continue": "Trotzdem weiter (+1 Fehler)",
+    "restartSeed": "Gleicher Seed",
+    "newSeed": "Neue Welt"
+  },
+  "changelog": {
+    "open": "Changelog öffnen",
+    "close": "Schließen",
+    "title": "Changelog",
+    "subtitle": "Änderungen & Versionshistorie",
+    "latest": "Aktuell",
+    "loading": "Changelog wird geladen…",
+    "error": "Changelog konnte nicht geladen werden.",
+    "entriesCount": "{{ count }} Einträge",
+    "showAll": "Alle {{ count }} Änderungen anzeigen",
+    "showLess": "Weniger anzeigen",
+    "types": {
+      "added": "Neu",
+      "changed": "Geändert",
+      "fixed": "Fix"
+    }
+  }
+}
