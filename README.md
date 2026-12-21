@@ -1,38 +1,56 @@
 # Minesweeper
 
-A classic **Minesweeper** game in a modern, web-based implementation. This game is built with Angular and features a customizable settings page along with various game modes. The goal is to uncover all the mines on the field without stepping on one!
+A modern, web-based **Minesweeper** built with **Angular 22**, **TypeScript 6**, and **Tailwind CSS**. It includes a classic game mode with deterministic seeds, a customizable board generator, an infinite chunk-based Endless Mode, color themes, and German/English localization. The goal is to reveal all safe cells without hitting a mine — remaining mines are automatically flagged when you win.
 
-![image](https://github.com/user-attachments/assets/0bf74784-b31f-4e1d-9284-969aea8cd8f0)
+<img width="557" height="740" alt="image" src="https://github.com/user-attachments/assets/977662fb-fa9b-42f4-ac97-ed4b019dbba8" />
 
-## 🚀 Features
+## Features
 
-### 🎮 Gameplay
+### Main Menu (`/`)
 
-- **Interactive Game Board**: Play Minesweeper with different difficulty levels and enjoy a challenging, strategic experience.
-- **Win or Lose Detection**: The game automatically detects if you win or lose and displays appropriate notifications.
+- Quick-start difficulty presets: **Easy** (`9×9`, 10 mines), **Medium** (`16×16`, 40 mines), and **Hard** (`30×16`, 99 mines)
+- Direct entry to Endless Mode
+- Local best times, statistics, and controls overview
 
-### ⚙️ Settings Page
+### Classic Mode (`/game`)
 
-- **Customizable Grid Sizes**: Choose from various board sizes (e.g., 8x8, 16x16, 30x30) to match your preferences.
+- Deterministic seeded generation (FNV-1a 32-bit hashing + Fisher-Yates shuffle) with a one-click seed copy action
+- Iterative flood-fill reveal and chord clicking
+- Keyboard shortcuts: `R` restart, `N` new seed, `F` toggle flag mode
+- Automatic win detection when all safe cells are revealed (auto-flagging remaining mines)
+- Timer (starts on the first player move), remaining mine counter, and wrong-flag / exploded-mine indicators on loss
 
-### 🏆 Game Status
+### Endless Mode (`/endless`)
 
-- **Win and Loss Detection**: The game determines your status automatically. Get instant notifications when you successfully flag all mines or uncover one.
-- **Timer and Mine Counter**: Track your playtime and the number of remaining mines.
+- Seamless `16×16` chunk-based infinite board
+- Zoom & pan, optional chunk grid overlay, coordinates, and configurable mine density
+- Best score tracking and continue-after-mine support
 
-## 🌟 Future Plans
+### Board Generator & Settings (`/settings`)
 
-Upcoming versions of the game may include:
+- Presets plus custom grid sizes (`5–30` width × `5–24` height)
+- Mine count or density mode with live board preview
+- First-click safety options (`3×3 Opening`, `Safe cell only`, `Classic`)
+- Deterministic seed mode (enabled by default, auto-opens a safe starting cell before the timer starts)
+- Toggles for chording and flag limiting
 
-### 🎨 Skins
+### Themes, i18n & Changelog
 
-- **Personalization**: Choose from various designs and skins for the game board and mines.
+- Four color themes (`Ember`, `Ocean`, `Forest`, `Classic`) persisted in `localStorage`
+- German and English localization via `@jsverse/transloco` with an in-app language switcher
+- Version label and in-app changelog overlay (reads from `changelog.md`)
 
-### 🏅 Leaderboards
+## Future Plans
 
-- **High Scores**: Compete with other players and track your best times on an online leaderboard.
+- Online leaderboards and shared high scores
+- Additional visual skins and board styles
 
-## 📦 Installation
+## Requirements
+
+- **Node.js** `^22.22.3`, `^24.15.0`, or `>=26.0.0` (required by Angular CLI 22)
+- **npm**
+
+## Installation
 
 1. **Clone the repository**:
 
@@ -47,13 +65,29 @@ Upcoming versions of the game may include:
    npm install
    ```
 
-3. **Start the Angular development server**:
-   ```bash
-   ng serve
-   ```
-   The game will now be available at `http://localhost:4200/`.
+3. **Start the development server**:
 
-## 🤝 Contributing
+   ```bash
+   npm start
+   ```
+
+   The app will be available at `http://localhost:4200/`.
+
+## Scripts
+
+| Command                | Description                                          |
+| ---------------------- | ---------------------------------------------------- |
+| `npm start`            | Start the Angular dev server (`ng serve`)            |
+| `npm run build`        | Build for production into `dist/minesweeper`         |
+| `npm run watch`        | Rebuild continuously in development configuration    |
+| `npm run format`       | Format the codebase with Prettier                    |
+| `npm run format:check` | Check formatting with Prettier (also enforced in CI) |
+
+## Deployment
+
+The GitHub Actions workflow in [.github/workflows/main.yml](.github/workflows/main.yml) runs on pushed tags (or manual dispatch), installs dependencies with `npm ci`, checks formatting via `npm run format:check`, builds the app with `npm run build -- --base-href "/minesweeper/"`, copies `index.html` to `404.html`, and deploys to the `gh-pages` branch.
+
+## Contributing
 
 Contributions are welcome! Fork the repository, create a pull request, or report an issue.
 
