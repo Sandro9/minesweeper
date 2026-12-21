@@ -1,3 +1,43 @@
-<div class="w-min-[500px] min-h-screen">
-    <router-outlet />
+<div class="fixed top-3 right-3 z-50 flex flex-col items-end gap-1">
+  <div class="flex items-center gap-1.5">
+    <button
+      type="button"
+      class="inline-flex h-[30px] w-[30px] items-center justify-center rounded-xl border border-surface-border-strong/80 bg-surface-card/90 text-surface-text-muted shadow-lg backdrop-blur-md transition-all duration-150 hover:text-surface-text hover:border-surface-border-strong cursor-pointer"
+      [attr.aria-label]="'changelog.open' | transloco"
+      [title]="'changelog.open' | transloco"
+      (click)="changelogOpen.set(true)"
+    >
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M8 13h8" />
+        <path d="M8 17h5" />
+      </svg>
+    </button>
+    <app-language-switcher />
+  </div>
+  @if (changelog.latestVersion(); as version) {
+    <span
+      class="pr-1 font-mono text-[10px] font-medium leading-none tracking-wide text-surface-text-subtle/90 select-none"
+    >
+      v{{ version }}
+    </span>
+  }
 </div>
+
+@if (changelogOpen()) {
+  <app-changelog-overlay (closeRequested)="changelogOpen.set(false)" />
+}
+
+<main class="w-full min-h-screen flex flex-col items-center justify-center">
+  <router-outlet />
+</main>

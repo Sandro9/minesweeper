@@ -1,0 +1,45 @@
+<section class="settings-panel flex flex-col gap-2.5">
+  <div class="flex items-center justify-between gap-2">
+    <span class="settings-label">{{ 'app.seed' | transloco }}</span>
+    <span class="text-[11px] text-surface-text-subtle">
+      {{ (deterministicSeed() ? 'settings.seedHint' : 'settings.seedHintDynamic') | transloco }}
+    </span>
+  </div>
+  <div class="flex flex-wrap sm:flex-nowrap gap-2">
+    <input
+      class="input-field font-mono tracking-wide flex-grow"
+      type="text"
+      [placeholder]="'settings.seedPlaceholder' | transloco"
+      [formControl]="seedControl()"
+    />
+    <button
+      type="button"
+      class="btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
+      (click)="copyRequested.emit()"
+    >
+      {{ (copied() ? 'app.copied' : 'app.copy') | transloco }}
+    </button>
+    <button
+      type="button"
+      class="btn-secondary px-3.5 py-2 text-xs whitespace-nowrap"
+      (click)="randomizeRequested.emit()"
+    >
+      {{ 'app.random' | transloco }}
+    </button>
+  </div>
+  <label class="flex items-start gap-2.5 cursor-pointer select-none pt-1">
+    <input
+      type="checkbox"
+      class="mt-0.5 h-4 w-4 rounded accent-check"
+      [formControl]="deterministicSeedControl()"
+    />
+    <span class="flex flex-col">
+      <span class="text-xs font-semibold text-surface-text-secondary">{{
+        'settings.deterministicSeed' | transloco
+      }}</span>
+      <span class="text-[11px] text-surface-text-subtle">{{
+        'settings.deterministicSeedHint' | transloco
+      }}</span>
+    </span>
+  </label>
+</section>

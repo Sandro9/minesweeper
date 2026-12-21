@@ -1,0 +1,189 @@
+{
+  "app": {
+    "title": "Minesweeper",
+    "backToMenu": "← Menu",
+    "menu": "Menu",
+    "options": "Options",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "random": "Random",
+    "reset": "Reset",
+    "seed": "Seed",
+    "mines": "Mines",
+    "fields": "Cells",
+    "size": "Size",
+    "time": "Time",
+    "flag": "Flag",
+    "flagOn": "Flag on"
+  },
+  "menu": {
+    "badge": "Classic · Seeded · Endless",
+    "subtitle": "Pick a difficulty to jump straight in, explore the infinite chunk-based world, or customize your own board.",
+    "playNow": "Play now",
+    "customOptions": "Custom game & options",
+    "quickStart": "Quick start",
+    "noRecord": "No record yet",
+    "best": "Best: {{ time }}",
+    "minesCount": "{{ count }} mines",
+    "endlessBadge": "New · Chunk World",
+    "endlessTitle": "Endless Mode",
+    "endlessDesc": "Infinite board split into seamless 16×16 chunks with zoom & pan. Explore as far as you can!",
+    "endlessBest": "Best: {{ count }} cells",
+    "endlessNoBest": "No record yet",
+    "endlessStart": "Start endless",
+    "stats": "Statistics",
+    "games": "Games",
+    "wins": "Wins",
+    "winRate": "Win rate",
+    "controls": "Controls",
+    "ctrlReveal": "Reveal cell",
+    "ctrlRevealKey": "Left click",
+    "ctrlFlag": "Toggle flag",
+    "ctrlFlagKey": "Right click / F",
+    "ctrlChord": "Open neighbors (Chord)",
+    "ctrlChordKey": "Click number",
+    "ctrlRestart": "Restart / New seed",
+    "ctrlRestartKey": "R / N"
+  },
+  "presets": {
+    "easy": {
+      "label": "Easy",
+      "description": "Relaxed warm-up"
+    },
+    "medium": {
+      "label": "Medium",
+      "description": "The classic standard"
+    },
+    "hard": {
+      "label": "Hard",
+      "description": "For true pros"
+    },
+    "custom": {
+      "label": "Custom",
+      "description": "Your own values"
+    }
+  },
+  "settings": {
+    "title": "Board Generator",
+    "defaults": "Defaults",
+    "difficulty": "Difficulty",
+    "boardSize": "Board size",
+    "width": "Width (X)",
+    "height": "Height (Y)",
+    "mines": "Mines",
+    "modeCount": "Count",
+    "modeDensity": "Density %",
+    "allowedMines": "Allowed: 1 to {{ max }} mines on this board.",
+    "densityResult": "Currently produces {{ count }} mines on {{ total }} cells.",
+    "seedHint": "Same seed = same board",
+    "seedHintDynamic": "Seed + 1st click = same board",
+    "seedPlaceholder": "Enter seed (empty = random)",
+    "deterministicSeed": "Deterministic seed",
+    "deterministicSeedHint": "Fixes mines from the seed (auto-opens a safe start when safety is enabled)",
+    "firstClick": "First click",
+    "safety": {
+      "opening": {
+        "label": "3×3 Opening",
+        "hint": "Guarantees a clear starting area (auto-opened with deterministic seed, otherwise on 1st click)"
+      },
+      "safe": {
+        "label": "Safe cell only",
+        "hint": "Guarantees a safe starting cell (auto-opened with deterministic seed, otherwise on 1st click)"
+      },
+      "none": {
+        "label": "Classic",
+        "hint": "Starts fully hidden – the 1st click can hit a mine"
+      }
+    },
+    "chording": "Chord click",
+    "chordingHint": "Clicking a number opens neighbors",
+    "flagLimit": "Flag limit",
+    "flagLimitHint": "Max flags equal to mine count",
+    "startGame": "Start game",
+    "savedLocally": "Settings are automatically saved locally.",
+    "themeTitle": "Theme",
+    "themeHint": "Applies to menu & board"
+  },
+  "themes": {
+    "ember": {
+      "label": "Ember",
+      "description": "Dark & warm"
+    },
+    "ocean": {
+      "label": "Ocean",
+      "description": "Deep sea & cyan"
+    },
+    "forest": {
+      "label": "Forest",
+      "description": "Moss & emerald"
+    },
+    "classic": {
+      "label": "Classic",
+      "description": "Light & high contrast"
+    }
+  },
+  "preview": {
+    "title": "Preview",
+    "relaxed": "Relaxed",
+    "balanced": "Balanced",
+    "challenging": "Challenging",
+    "extreme": "Extreme"
+  },
+  "game": {
+    "retry": "Retry",
+    "newSeed": "New seed",
+    "replaySameSeed": "Same seed",
+    "retrySeed": "Retry (seed)",
+    "newGame": "New game",
+    "chordActive": "Chord active",
+    "safetyOpening": "3×3 safe",
+    "safetySafe": "1st click safe",
+    "safetyNone": "Classic",
+    "flagModeHint": "Toggle flag mode (key F)",
+    "wonTitle": "You won!",
+    "wonSubtitle": "All safe cells have been revealed.",
+    "newRecord": "New record!",
+    "lostTitle": "Hit a mine!"
+  },
+  "endless": {
+    "title": "Endless Mode",
+    "revealed": "Revealed",
+    "flags": "Flags",
+    "chunks": "Chunks",
+    "mistakes": "Mistakes",
+    "zoom": "Zoom",
+    "center": "Center",
+    "chunkBorders": "Chunk grid",
+    "density": "Density",
+    "densityRelaxed": "Relaxed (12%)",
+    "densityNormal": "Normal (16%)",
+    "densityHard": "Hard (20%)",
+    "newWorld": "New world",
+    "resetWorld": "Reset world",
+    "coords": "Pos: {{ x }}, {{ y }}",
+    "best": "Best: {{ count }}",
+    "hint": "Drag to pan · Scroll to zoom · Right click to flag",
+    "hitMineTitle": "Hit a mine in the endless world!",
+    "hitMineSubtitle": "You revealed {{ count }} cells (Mistakes: {{ mistakes }}).",
+    "continue": "Keep playing (+1 mistake)",
+    "restartSeed": "Same seed",
+    "newSeed": "New world"
+  },
+  "changelog": {
+    "open": "Open changelog",
+    "close": "Close",
+    "title": "Changelog",
+    "subtitle": "Changes & release history",
+    "latest": "Latest",
+    "loading": "Loading changelog…",
+    "error": "Could not load changelog.",
+    "entriesCount": "{{ count }} changes",
+    "showAll": "Show all {{ count }} changes",
+    "showLess": "Show less",
+    "types": {
+      "added": "Added",
+      "changed": "Changed",
+      "fixed": "Fixed"
+    }
+  }
+}

@@ -1,1 +1,47 @@
-<p>map-preview works!</p>,
+<div
+  class="rounded-2xl border border-surface-border-strong/70 bg-surface-card/75 p-4 flex flex-col gap-3"
+>
+  <div class="flex items-center justify-between gap-2">
+    <span class="settings-label">{{ 'preview.title' | transloco }}</span>
+    <span
+      class="text-xs font-medium px-2.5 py-0.5 rounded-full border"
+      [class]="difficultyLabel().tone"
+    >
+      {{ difficultyLabel().key | transloco }} · {{ density() }}%
+    </span>
+  </div>
+
+  <div
+    class="flex items-center justify-center rounded-xl bg-surface-panel/75 border border-surface-border p-3 min-h-[196px]"
+  >
+    <div
+      class="grid gap-[2px] h-[172px] max-w-full"
+      [style.grid-template-columns]="gridTemplateColumns()"
+      [style.aspect-ratio]="aspectRatio()"
+    >
+      @for (isMine of previewCells(); track $index) {
+        <div
+          class="rounded-[2px] transition-colors duration-150"
+          [class]="isMine ? 'bg-accent-strong/85' : 'bg-surface-muted/75'"
+        ></div>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-2 text-center">
+    <div class="rounded-xl bg-surface-elevated/70 border border-surface-border/80 py-2 px-1">
+      <div class="text-sm font-bold tabular-nums text-surface-text">
+        {{ width() }}×{{ height() }}
+      </div>
+      <div class="text-[11px] text-surface-text-muted">{{ 'app.size' | transloco }}</div>
+    </div>
+    <div class="rounded-xl bg-surface-elevated/70 border border-surface-border/80 py-2 px-1">
+      <div class="text-sm font-bold tabular-nums text-surface-text">{{ totalCells() }}</div>
+      <div class="text-[11px] text-surface-text-muted">{{ 'app.fields' | transloco }}</div>
+    </div>
+    <div class="rounded-xl bg-surface-elevated/70 border border-surface-border/80 py-2 px-1">
+      <div class="text-sm font-bold tabular-nums text-accent-text">{{ mineCount() }}</div>
+      <div class="text-[11px] text-surface-text-muted">{{ 'app.mines' | transloco }}</div>
+    </div>
+  </div>
+</div>

@@ -1,47 +1,59 @@
-@let playgroundObj = playground();
-@let graphObj = graph();
-@if (playgroundObj !== null && graphObj !== null) {
-    <div class="flex flex-col gap-1">
-        @let heightItable = height() | range;
-        @let widthIterable = width() | range;
+<div
+  class="overflow-x-auto max-w-full rounded-2xl border border-surface-border bg-surface-panel/75 p-2 sm:p-3"
+>
+  <div
+    class="inline-flex flex-col gap-[3px] select-none mx-auto"
+    [class.opacity-95]="hasWon() || hasLost()"
+    (contextmenu)="$event.preventDefault()"
+  >
+    @let rows = height() | range;
+    @let cols = width() | range;
 
-        @for (_ of widthIterable; track $index) {
-            @let $y = $index;
-            <div class="flex flex-row gap-1">
-            @for (_ of heightItable; track $index) {
-                @let $x = $index;
-                @let index = $y + '-' +$x;
-                @let nodeInformation = getNodeInformation(index);
+    @for (y of rows; track y) {
+      <div class="flex flex-row gap-[3px]">
+        @for (x of cols; track x) {
+          @let index = x + '-' + y;
+          @let info = getNodeInformation(index);
 
-                <!-- @let isFlagged = isFlagged(index);
-                @let isUncovered = isUncovered(index); -->
-                @if(nodeInformation !== null) {
-                    @let value = nodeInformation.value;
-                    @let isFlagged = nodeInformation.isFlagged;
-                    @let isMine = nodeInformation.isMine;
-                    @let isRevealed = nodeInformation.isRevealed;
-
-
-                    <div 
-                        class="h-9 w-9 flex items-center justify-center text-3xl cursor-pointer rounded-lg" 
-                        (click)="fieldInteraction(index)"
-                        [ngClass]="getStatusColor(index)"
-                    >
-                        @if(isFlagged && !isRevealed) {
-                            <img src="assets/flag.png" />
-                        } @else if(isRevealed) {
-                            @if (nodeInformation.value > 0) {
-                                {{value }}
-                            } @else {
-                                @if (isMine) {
-                                    <img src="assets/bomb.png" />
-                                }
-                            }
-                        }
-                    </div>
+          @if (info !== null) {
+            <button
+              type="button"
+              class="flex items-center justify-center font-extrabold leading-none rounded-md transition-all duration-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-strong"
+              [class]="cellSizeClass() + ' ' + getCellClasses(info)"
+              [attr.aria-label]="'Feld ' + (x + 1) + ' ' + (y + 1)"
+              (click)="onLeftClick(index)"
+              (contextmenu)="onRightClick($event, index)"
+            >
+              @if (info.isWrongFlag) {
+                <span class="relative flex items-center justify-center w-full h-full">
+                  <img
+                    src="assets/flag.png"
+                    alt="Falsche Flagge"
+                    class="w-[58%] h-[58%] opacity-60"
+                  />
+                  <span class="absolute text-rose-400 font-black text-base leading-none">×</span>
+                </span>
+              } @else if (info.isFlagged && !info.isRevealed) {
+                <img
+                  src="assets/flag.png"
+                  alt="Flagge"
+                  class="w-[60%] h-[60%] pointer-events-none"
+                />
+              } @else if (info.isRevealed) {
+                @if (info.isMine) {
+                  <img
+                    src="assets/bomb.png"
+                    alt="Mine"
+                    class="w-[62%] h-[62%] pointer-events-none"
+                  />
+                } @else if (info.value > 0) {
+                  <span class="tabular-nums">{{ info.value }}</span>
                 }
-            }
-            </div>
+              }
+            </button>
+          }
         }
-    </div>
-}
+      </div>
+    }
+  </div>
+</div>

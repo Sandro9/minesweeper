@@ -1,0 +1,29 @@
+<footer
+  class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-surface-border/80 text-[11px] text-surface-text-muted"
+>
+  <div class="flex flex-wrap items-center gap-2">
+    <span
+      class="px-2 py-0.5 rounded-md bg-surface-elevated/80 text-surface-text-secondary font-medium"
+    >
+      {{ presetKey() | transloco }}
+    </span>
+    <span class="tabular-nums">{{ meta().dimensions.width }}×{{ meta().dimensions.height }}</span>
+    <span>·</span>
+    <span>{{ safetyKey() | transloco }}</span>
+    @if (meta().enableChording) {
+      <span>·</span>
+      <span>{{ 'game.chordActive' | transloco }}</span>
+    }
+  </div>
+  <button
+    type="button"
+    class="inline-flex items-center gap-1.5 font-mono text-surface-text-muted hover:text-accent-text transition-colors"
+    (click)="copySeedRequested.emit()"
+    [title]="'app.copy' | transloco"
+  >
+    <span>{{ 'app.seed' | transloco }}: {{ meta().seed }}</span>
+    @if (seedCopied()) {
+      <span class="text-status-success font-sans">✓</span>
+    }
+  </button>
+</footer>

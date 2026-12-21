@@ -1,0 +1,58 @@
+<section class="settings-panel flex flex-col gap-4">
+  <span class="settings-label">{{ 'settings.boardSize' | transloco }}</span>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <label class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-surface-text-secondary font-medium">{{
+          'settings.width' | transloco
+        }}</span>
+        <span class="tabular-nums text-surface-text-muted">5–30</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <input
+          type="range"
+          class="accent-slider"
+          min="5"
+          max="30"
+          [formControl]="widthControl()"
+          (input)="dimensionChanged.emit()"
+        />
+        <input
+          type="number"
+          class="input-field w-16 text-center tabular-nums px-2 py-1.5"
+          min="5"
+          max="30"
+          [formControl]="widthControl()"
+          (input)="dimensionChanged.emit()"
+        />
+      </div>
+    </label>
+
+    <label class="flex flex-col gap-2">
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-surface-text-secondary font-medium">{{
+          'settings.height' | transloco
+        }}</span>
+        <span class="tabular-nums text-surface-text-muted">5–24</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <input
+          type="range"
+          class="accent-slider"
+          min="5"
+          max="24"
+          [formControl]="heightControl()"
+          (input)="dimensionChanged.emit()"
+        />
+        <input
+          type="number"
+          class="input-field w-16 text-center tabular-nums px-2 py-1.5"
+          min="5"
+          max="24"
+          [formControl]="heightControl()"
+          (input)="dimensionChanged.emit()"
+        />
+      </div>
+    </label>
+  </div>
+</section>

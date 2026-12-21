@@ -1,12 +1,10 @@
-import { GraphNode } from "./graph-node";
+import { GraphNode } from './graph-node';
 
 export class GraphConnection {
-  
-
   constructor(
     public readonly target_id: string,
     public readonly source: GraphNode,
-    public readonly target: GraphNode
+    public readonly target: GraphNode,
   ) {}
 
   public unlink() {
@@ -17,7 +15,6 @@ export class GraphConnection {
   }
 
   private filterNodes(nodes: GraphConnection[], id: string): GraphConnection[] {
-    return nodes.filter((n) => n.target_id!== id);
+    return nodes.filter((n) => n.target_id !== id);
   }
-
 }

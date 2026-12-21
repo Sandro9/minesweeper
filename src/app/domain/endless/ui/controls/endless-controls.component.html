@@ -1,0 +1,101 @@
+<div class="flex flex-wrap items-center justify-between gap-2 px-1 shrink-0 text-xs">
+  <div class="flex flex-wrap items-center gap-1.5">
+    <button
+      type="button"
+      class="rounded-xl border px-3 py-1.5 font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+      [class]="
+        flagMode()
+          ? 'border-accent-strong bg-accent-strong/20 text-accent-soft ring-2 ring-accent-strong/30'
+          : 'border-surface-border-strong/80 bg-surface-card/85 text-surface-text-secondary hover:bg-surface-elevated/85 hover:text-surface-text'
+      "
+      (click)="flagModeToggled.emit()"
+      [attr.aria-pressed]="flagMode()"
+    >
+      <img src="assets/flag.png" alt="" class="w-3.5 h-3.5" />
+      {{ (flagMode() ? 'app.flagOn' : 'app.flag') | transloco }}
+    </button>
+
+    <div
+      class="inline-flex rounded-xl border border-surface-border-strong/80 bg-surface-card/85 p-0.5"
+    >
+      @for (percent of densityOptions(); track percent) {
+        <button
+          type="button"
+          class="px-2 py-1 rounded-lg transition-colors cursor-pointer"
+          [class]="
+            densityPercent() === percent
+              ? 'bg-accent text-accent-contrast font-semibold'
+              : 'text-surface-text-muted hover:text-surface-text'
+          "
+          (click)="densityChanged.emit(percent)"
+        >
+          {{ percent }}%
+        </button>
+      }
+    </div>
+
+    <button
+      type="button"
+      class="rounded-xl border px-2.5 py-1.5 transition-colors cursor-pointer"
+      [class]="
+        showChunkBorders()
+          ? 'border-sky-500/60 bg-sky-500/15 text-status-info font-semibold'
+          : 'border-surface-border-strong/80 bg-surface-card/85 text-surface-text-muted hover:text-surface-text'
+      "
+      (click)="chunkBordersToggled.emit()"
+    >
+      {{ 'endless.chunkBorders' | transloco }}
+    </button>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-1.5">
+    <div
+      class="inline-flex items-center rounded-xl border border-surface-border-strong/80 bg-surface-card/85 overflow-hidden"
+    >
+      <button
+        type="button"
+        class="px-2.5 py-1.5 text-surface-text-secondary hover:bg-surface-elevated cursor-pointer"
+        (click)="zoomOutRequested.emit()"
+        aria-label="Zoom out"
+      >
+        −
+      </button>
+      <span
+        class="px-2 py-1.5 tabular-nums font-mono text-surface-text border-x border-surface-border"
+      >
+        {{ zoomPercent() }}%
+      </span>
+      <button
+        type="button"
+        class="px-2.5 py-1.5 text-surface-text-secondary hover:bg-surface-elevated cursor-pointer"
+        (click)="zoomInRequested.emit()"
+        aria-label="Zoom in"
+      >
+        +
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="btn-secondary px-2.5 py-1.5 text-xs"
+      (click)="centerRequested.emit()"
+      title="0, 0"
+    >
+      {{ 'endless.center' | transloco }}
+    </button>
+    <button
+      type="button"
+      class="btn-secondary px-2.5 py-1.5 text-xs"
+      (click)="restartSeedRequested.emit()"
+    >
+      {{ 'endless.restartSeed' | transloco }}
+    </button>
+    <button
+      type="button"
+      class="btn-primary px-3 py-1.5 text-xs"
+      (click)="newWorldRequested.emit()"
+    >
+      {{ 'endless.newWorld' | transloco }}
+    </button>
+  </div>
+</div>

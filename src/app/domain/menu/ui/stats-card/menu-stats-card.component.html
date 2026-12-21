@@ -1,0 +1,34 @@
+<section class="surface-card p-5 flex flex-col gap-3 h-full">
+  <div class="flex items-center justify-between">
+    <h2 class="settings-label">{{ 'menu.stats' | transloco }}</h2>
+    @if (gamesPlayed() > 0) {
+      <button
+        type="button"
+        class="text-xs text-surface-text-subtle hover:text-surface-text-secondary transition-colors"
+        (click)="resetRequested.emit()"
+      >
+        {{ 'app.reset' | transloco }}
+      </button>
+    }
+  </div>
+  <div class="grid grid-cols-3 gap-2 text-center flex-1">
+    <div
+      class="rounded-xl bg-surface-panel/75 border border-surface-border py-3 px-2 flex flex-col justify-center"
+    >
+      <div class="text-xl font-bold tabular-nums text-surface-text">{{ gamesPlayed() }}</div>
+      <div class="text-[11px] text-surface-text-muted">{{ 'menu.games' | transloco }}</div>
+    </div>
+    <div
+      class="rounded-xl bg-surface-panel/75 border border-surface-border py-3 px-2 flex flex-col justify-center"
+    >
+      <div class="text-xl font-bold tabular-nums text-status-success">{{ gamesWon() }}</div>
+      <div class="text-[11px] text-surface-text-muted">{{ 'menu.wins' | transloco }}</div>
+    </div>
+    <div
+      class="rounded-xl bg-surface-panel/75 border border-surface-border py-3 px-2 flex flex-col justify-center"
+    >
+      <div class="text-xl font-bold tabular-nums text-accent-text">{{ winRate() }}%</div>
+      <div class="text-[11px] text-surface-text-muted">{{ 'menu.winRate' | transloco }}</div>
+    </div>
+  </div>
+</section>

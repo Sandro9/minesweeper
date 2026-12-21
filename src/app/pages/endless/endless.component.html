@@ -1,0 +1,60 @@
+<div class="w-full h-screen flex flex-col p-2 sm:p-3 gap-2.5 overflow-hidden">
+  <app-endless-hud
+    [revealedCount]="revealedCount()"
+    [flagsCount]="flagsCount()"
+    [mistakesCount]="mistakesCount()"
+    [loadedChunkCount]="loadedChunkCount()"
+    [bestRevealed]="bestRevealed()"
+  />
+
+  <app-endless-controls
+    [flagMode]="flagMode()"
+    [densityPercent]="densityPercent()"
+    [densityOptions]="densityOptions"
+    [showChunkBorders]="showChunkBorders()"
+    [zoomPercent]="zoomPercent()"
+    (flagModeToggled)="toggleFlagMode()"
+    (densityChanged)="setDensity($event)"
+    (chunkBordersToggled)="toggleChunkBorders()"
+    (zoomOutRequested)="zoomBy(0.84)"
+    (zoomInRequested)="zoomBy(1.18)"
+    (centerRequested)="centerOnOrigin()"
+    (restartSeedRequested)="restartSameSeed()"
+    (newWorldRequested)="startNewWorld()"
+  />
+
+  @if (hitMine()) {
+    <app-endless-mine-banner
+      [revealedCount]="revealedCount()"
+      [mistakesCount]="mistakesCount()"
+      (continueRequested)="continueAfterMine()"
+      (restartSeedRequested)="restartSameSeed()"
+      (newWorldRequested)="startNewWorld()"
+    />
+  }
+
+  <app-endless-viewport
+    [board]="board()"
+    [revision]="revision()"
+    [chunkSize]="chunkSize"
+    [cellPx]="cellPx"
+    [chunkPx]="chunkPx"
+    [panX]="panX()"
+    [panY]="panY()"
+    [zoom]="zoom()"
+    [isDragging]="isDragging()"
+    [flagMode]="flagMode()"
+    [showChunkBorders]="showChunkBorders()"
+    [centerCoords]="centerCoords()"
+    [seed]="seed()"
+    [seedCopied]="seedCopied()"
+    (viewportResized)="onViewportResized($event)"
+    (pointerDownEvent)="onPointerDown($event)"
+    (pointerMoveEvent)="onPointerMove($event)"
+    (pointerUpEvent)="onPointerUp()"
+    (wheelEvent)="onWheel($event)"
+    (cellClicked)="onCellClick($event)"
+    (cellRightClicked)="onCellRightClick($event)"
+    (copySeedRequested)="copySeed()"
+  />
+</div>

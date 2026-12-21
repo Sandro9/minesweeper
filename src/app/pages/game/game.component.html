@@ -1,13 +1,32 @@
 @let playgroundRef = playground();
-@if(hasWon()) {
-    <app-win />
-} @else if(hasLost()) {
-    <app-lost />
-} @else {
-    @if(playgroundRef !== undefined) {
-        <div class="flex flex-col gap-6 background p-4 rounded-3xl min-w-[450px]">
-            <app-info-bar [playground]="playgroundRef" />
-            <app-domrenderer [playground]="playgroundRef"/>
-        </div>
-    }
+@if (playgroundRef !== undefined) {
+  <div class="w-full max-w-[96vw] mx-auto px-3 py-5 sm:py-8 flex flex-col items-center gap-4">
+    <app-game-toolbar
+      (retryRequested)="restartSameSeed()"
+      (newSeedRequested)="startNewSeedGame()"
+    />
+
+    <!-- Main Game Card -->
+    <div class="surface-card p-4 sm:p-5 flex flex-col gap-4 max-w-full">
+      <app-info-bar [playground]="playgroundRef" />
+
+      @if (hasWon()) {
+        <app-win
+          [isNewRecord]="isNewRecord()"
+          (replaySameSeed)="restartSameSeed()"
+          (newSeedGame)="startNewSeedGame()"
+        />
+      } @else if (hasLost()) {
+        <app-lost (replaySameSeed)="restartSameSeed()" (newSeedGame)="startNewSeedGame()" />
+      }
+
+      <app-domrenderer [playground]="playgroundRef" />
+
+      <app-game-meta-footer
+        [meta]="playgroundRef.meta"
+        [seedCopied]="seedCopied()"
+        (copySeedRequested)="copySeed()"
+      />
+    </div>
+  </div>
 }

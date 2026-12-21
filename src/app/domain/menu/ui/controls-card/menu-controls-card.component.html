@@ -1,0 +1,11 @@
+<section class="surface-card p-5 flex flex-col gap-3 h-full">
+  <h2 class="settings-label">{{ 'menu.controls' | transloco }}</h2>
+  <ul class="flex flex-col gap-2 text-xs text-surface-text-secondary">
+    @for (shortcut of shortcuts; track shortcut.labelKey) {
+      <li class="flex items-center justify-between gap-2">
+        <span>{{ shortcut.labelKey | transloco }}</span>
+        <kbd class="kbd-chip">{{ shortcut.keyKey | transloco }}</kbd>
+      </li>
+    }
+  </ul>
+</section>

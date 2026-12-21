@@ -1,0 +1,81 @@
+<section
+  class="surface-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6"
+>
+  <div class="flex flex-col items-center sm:items-start text-center sm:text-left gap-3">
+    <div class="flex items-center gap-3">
+      <div
+        class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-strong to-accent flex items-center justify-center shadow-lg shrink-0"
+      >
+        <img src="assets/bomb.png" alt="Minesweeper" class="w-7 h-7" />
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-surface-text">
+        {{ 'app.title' | transloco }}
+      </h1>
+    </div>
+    <p class="text-sm sm:text-base text-surface-text-muted max-w-md">
+      {{ 'menu.subtitle' | transloco }}
+    </p>
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
+      <button
+        type="button"
+        class="btn-primary px-6 py-2.5 text-sm font-semibold"
+        (click)="playNow.emit()"
+      >
+        {{ 'menu.playNow' | transloco }}
+      </button>
+      <a routerLink="/settings" class="btn-secondary px-5 py-2.5 text-sm font-semibold">
+        {{ 'menu.customOptions' | transloco }}
+      </a>
+    </div>
+  </div>
+
+  <div
+    class="hidden sm:grid grid-cols-3 gap-1.5 p-3 rounded-2xl bg-surface-panel/70 border border-surface-border shrink-0"
+    aria-hidden="true"
+  >
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center font-bold text-lg"
+      style="color: var(--tile-num-1)"
+    >
+      1
+    </div>
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-muted/80 border-t border-l border-surface-border-strong/50 border-b-2 border-r-2 border-surface-border flex items-center justify-center"
+    >
+      <img src="assets/flag.png" alt="" class="w-5 h-5" />
+    </div>
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center font-bold text-lg"
+      style="color: var(--tile-num-2)"
+    >
+      2
+    </div>
+    <div class="w-10 h-10 rounded-lg bg-surface-elevated"></div>
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center font-bold text-lg"
+      style="color: var(--tile-num-3)"
+    >
+      3
+    </div>
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-muted/80 border-t border-l border-surface-border-strong/50 border-b-2 border-r-2 border-surface-border"
+    ></div>
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center font-bold text-lg"
+      style="color: var(--tile-num-1)"
+    >
+      1
+    </div>
+    <div
+      class="w-10 h-10 rounded-lg bg-accent-strong/20 border border-accent-strong/40 flex items-center justify-center"
+    >
+      <img src="assets/mine.png" alt="" class="w-5 h-5" />
+    </div>
+    <div
+      class="w-10 h-10 rounded-lg bg-surface-elevated flex items-center justify-center font-bold text-lg"
+      style="color: var(--tile-num-1)"
+    >
+      1
+    </div>
+  </div>
+</section>

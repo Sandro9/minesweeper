@@ -1,0 +1,12 @@
+# Compiled output
+dist
+out-tsc
+tmp
+
+# Dependencies
+node_modules
+package-lock.json
+
+# Caches & coverage
+.angular
+coverage

@@ -1,0 +1,31 @@
+<a
+  routerLink="/endless"
+  class="surface-card p-5 border border-sky-500/35 hover:border-sky-400/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
+>
+  <div class="flex flex-col gap-1.5">
+    <div
+      class="inline-flex w-fit items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-sky-500/15 text-status-info border border-sky-500/30"
+    >
+      {{ 'menu.endlessBadge' | transloco }}
+    </div>
+    <h2 class="text-xl font-bold text-surface-text">{{ 'menu.endlessTitle' | transloco }}</h2>
+    <p class="text-xs sm:text-sm text-surface-text-muted max-w-lg">
+      {{ 'menu.endlessDesc' | transloco }}
+    </p>
+  </div>
+  <div class="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+    <span class="btn-secondary border-sky-500/40 px-4 py-2 text-xs sm:text-sm font-semibold">
+      {{ 'menu.endlessStart' | transloco }} →
+    </span>
+    <span
+      class="text-xs font-semibold tabular-nums"
+      [class]="bestRevealed() > 0 ? 'text-status-info' : 'text-surface-text-subtle'"
+    >
+      @if (bestRevealed() > 0) {
+        {{ 'menu.endlessBest' | transloco: { count: bestRevealed() } }}
+      } @else {
+        {{ 'menu.endlessNoBest' | transloco }}
+      }
+    </span>
+  </div>
+</a>

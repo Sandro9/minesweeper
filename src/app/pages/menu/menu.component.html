@@ -1,0 +1,22 @@
+<div class="w-full max-w-3xl mx-auto px-4 py-8 sm:py-12 flex flex-col gap-6">
+  <app-menu-hero (playNow)="startWithCurrentSettings()" />
+
+  <app-menu-endless-banner [bestRevealed]="stats().endlessBestRevealed" />
+
+  <app-menu-preset-grid
+    [presets]="presets"
+    [bestTimes]="stats().bestTimesMs"
+    (presetSelected)="startPreset($event)"
+  />
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <app-menu-stats-card
+      [gamesPlayed]="stats().gamesPlayed"
+      [gamesWon]="stats().gamesWon"
+      [winRate]="winRate()"
+      (resetRequested)="resetStats()"
+    />
+
+    <app-menu-controls-card />
+  </div>
+</div>

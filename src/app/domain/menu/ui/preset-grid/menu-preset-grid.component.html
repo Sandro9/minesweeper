@@ -1,0 +1,44 @@
+<section class="flex flex-col gap-3">
+  <h2 class="settings-label px-1">{{ 'menu.quickStart' | transloco }}</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    @for (preset of presets(); track preset.id) {
+      @let bestTime = bestTimes()[preset.id];
+      <button
+        type="button"
+        class="surface-card p-5 text-left flex flex-col gap-3 transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0 border"
+        [class]="presetBadgeStyles[preset.id]"
+        (click)="presetSelected.emit(preset.id)"
+      >
+        <div class="flex items-center justify-between gap-2 w-full">
+          <span class="text-lg font-bold text-surface-text">{{
+            'presets.' + preset.id + '.label' | transloco
+          }}</span>
+          <span
+            class="text-xs font-semibold px-2.5 py-0.5 rounded-full tabular-nums"
+            [class]="presetAccentStyles[preset.id]"
+          >
+            {{ preset.width }}×{{ preset.height }}
+          </span>
+        </div>
+        <p class="text-xs text-surface-text-muted">
+          {{ 'presets.' + preset.id + '.description' | transloco }}
+        </p>
+        <div
+          class="flex items-center justify-between pt-2 mt-auto border-t border-surface-border text-xs"
+        >
+          <span class="inline-flex items-center gap-1.5 text-surface-text-secondary tabular-nums">
+            <img src="assets/bomb.png" alt="" class="w-3.5 h-3.5" />
+            {{ 'menu.minesCount' | transloco: { count: preset.mineCount } }}
+          </span>
+          <span class="font-semibold tabular-nums text-surface-text-secondary">
+            @if (bestTime !== undefined) {
+              {{ 'menu.best' | transloco: { time: (bestTime | appTime) } }}
+            } @else {
+              <span class="text-surface-text-subtle">{{ 'menu.noRecord' | transloco }}</span>
+            }
+          </span>
+        </div>
+      </button>
+    }
+  </div>
+</section>

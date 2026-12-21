@@ -1,21 +1,80 @@
-<div class="flex flex-col background p-4 rounded-3xl background w-[350px] max-sm:w-screen max-sm:h-screen max-sm max-sm:justify-center max-sm:rounded-none">
-    <div class="flex justify-center">
-        <h2 class="text-3xl p-2 rounded glow w-fit text-slate-200">You won!</h2>
+<div
+  class="rounded-2xl border border-emerald-500/40 bg-surface-card/95 p-5 shadow-xl shadow-emerald-950/20 flex flex-col gap-4 w-full"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div
+        class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center"
+      >
+        <img src="assets/flag.png" alt="" class="w-5 h-5" />
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="text-xl font-bold text-status-success-soft">
+            {{ 'game.wonTitle' | transloco }}
+          </h2>
+          @if (isNewRecord()) {
+            <span
+              class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-status-warning border border-amber-500/30"
+            >
+              {{ 'game.newRecord' | transloco }}
+            </span>
+          }
+        </div>
+        <p class="text-xs text-surface-text-muted">{{ 'game.wonSubtitle' | transloco }}</p>
+      </div>
     </div>
-    <h3 class="text-2xl text-gray-200 mt-8">Stats:</h3>
-    <div class="flex text-gray-200 gap-8 text-base mt-3">
-        <div>Time:</div>
-        <div class="blueTextGradient font-extrabold">{{timeMS() | appTime}}</div>
+
+    <div class="flex items-center gap-4 text-xs sm:text-sm">
+      <div class="text-right">
+        <div class="text-[11px] text-surface-text-subtle">{{ 'app.time' | transloco }}</div>
+        <div class="font-bold font-mono tabular-nums text-status-success-soft text-base">
+          {{ timeMS() | appTime }}
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="text-[11px] text-surface-text-subtle">{{ 'app.size' | transloco }}</div>
+        <div class="font-semibold tabular-nums text-surface-text-secondary">
+          {{ dimensionsLabel() }} · {{ totalMines() }}
+        </div>
+      </div>
     </div>
-    <div class="flex text-gray-200 gap-8 text-base">
-        <div>Seed:</div>
-        <div class="">{{seed()}}</div>
+  </div>
+
+  <div
+    class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-surface-border"
+  >
+    <div class="flex items-center gap-2 text-xs text-surface-text-muted">
+      <span>{{ 'app.seed' | transloco }}:</span>
+      <code
+        class="px-2 py-1 rounded-md bg-surface-panel border border-surface-border font-mono text-surface-text-secondary"
+        >{{ seed() }}</code
+      >
+      <button
+        type="button"
+        class="text-xs text-accent-text hover:text-accent-hover transition-colors"
+        (click)="copySeed()"
+      >
+        {{ (seedCopied() ? 'app.copied' : 'app.copy') | transloco }}
+      </button>
     </div>
-    <div class="flex text-gray-200 gap-8 mt-12">
-        <button class="flex flex-row items-center gap-2 button px-4 py-2" (click)="newGame()">
-            New Game
-            <img src="assets/flag.png" class="w-4 h-4" />
-        </button>
-        <button class="ml-auto px-4 py-2 rounded bg-blue-400 text-slate-200 disabled:opacity-80" disabled>Share</button>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        class="btn-secondary px-3.5 py-2 text-xs font-semibold"
+        (click)="replaySameSeed.emit()"
+      >
+        {{ 'game.replaySameSeed' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="btn-primary px-4 py-2 text-xs font-semibold"
+        (click)="newSeedGame.emit()"
+      >
+        {{ 'game.newGame' | transloco }}
+      </button>
+      <a routerLink="/" class="btn-ghost px-3 py-2 text-xs">{{ 'app.menu' | transloco }}</a>
     </div>
+  </div>
 </div>

@@ -1,0 +1,46 @@
+<section class="flex flex-col gap-2.5">
+  <span class="settings-label">{{ 'settings.difficulty' | transloco }}</span>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+    @for (preset of presets(); track preset.id) {
+      @let active = activePresetId() === preset.id;
+      <button
+        type="button"
+        class="rounded-xl border px-3 py-2.5 text-left transition-all duration-150"
+        [class]="
+          active
+            ? 'border-accent-strong bg-accent-strong/15 text-surface-text shadow-sm'
+            : 'border-surface-border-strong/70 bg-surface-panel/50 text-surface-text-secondary hover:border-surface-border-strong hover:bg-surface-elevated/70'
+        "
+        (click)="presetSelected.emit(preset.id)"
+      >
+        <div class="text-sm font-semibold">{{ 'presets.' + preset.id + '.label' | transloco }}</div>
+        <div
+          class="text-[11px] tabular-nums"
+          [class]="active ? 'text-accent-soft' : 'text-surface-text-muted'"
+        >
+          {{ preset.width }}×{{ preset.height }} ·
+          {{ 'menu.minesCount' | transloco: { count: preset.mineCount } }}
+        </div>
+      </button>
+    }
+    @let customActive = activePresetId() === 'custom';
+    <button
+      type="button"
+      class="rounded-xl border px-3 py-2.5 text-left transition-all duration-150"
+      [class]="
+        customActive
+          ? 'border-accent-strong bg-accent-strong/15 text-surface-text shadow-sm'
+          : 'border-surface-border-strong/70 bg-surface-panel/50 text-surface-text-secondary hover:border-surface-border-strong hover:bg-surface-elevated/70'
+      "
+      (click)="customSelected.emit()"
+    >
+      <div class="text-sm font-semibold">{{ 'presets.custom.label' | transloco }}</div>
+      <div
+        class="text-[11px]"
+        [class]="customActive ? 'text-accent-soft' : 'text-surface-text-muted'"
+      >
+        {{ 'presets.custom.description' | transloco }}
+      </div>
+    </button>
+  </div>
+</section>

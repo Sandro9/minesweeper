@@ -1,11 +1,40 @@
-<div class="flex flex-col background p-4 rounded-3xl background w-[350px] max-sm:w-screen max-sm:h-screen max-sm max-sm:justify-center max-sm:rounded-none">
-    <div class="flex justify-center">
-        <h2 class="text-3xl p-2 rounded glow w-fit text-slate-200">You Lost!</h2>
+<div
+  class="rounded-2xl border border-rose-500/40 bg-surface-card/95 p-5 shadow-xl shadow-rose-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full"
+>
+  <div class="flex items-center gap-3">
+    <div
+      class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0"
+    >
+      <img src="assets/bomb.png" alt="" class="w-5 h-5" />
     </div>
-    <div class="flex text-gray-200 gap-8 mt-12 justify-center">
-        <button class="flex flex-row items-center gap-2 button px-4 py-2" (click)="newGame()">
-            New Game
-            <img src="assets/flag.png" class="w-4 h-4" />
-        </button>
+    <div>
+      <h2 class="text-xl font-bold text-status-danger-soft">{{ 'game.lostTitle' | transloco }}</h2>
+      <p class="text-xs text-surface-text-muted">
+        {{ 'app.time' | transloco }}:
+        <span class="font-mono tabular-nums text-surface-text-secondary">{{
+          timeMS() | appTime
+        }}</span>
+        · {{ 'app.seed' | transloco }}:
+        <code class="font-mono text-surface-text-secondary">{{ seed() }}</code>
+      </p>
     </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      class="btn-secondary px-3.5 py-2 text-xs font-semibold"
+      (click)="replaySameSeed.emit()"
+    >
+      {{ 'game.retrySeed' | transloco }}
+    </button>
+    <button
+      type="button"
+      class="btn-primary px-4 py-2 text-xs font-semibold"
+      (click)="newSeedGame.emit()"
+    >
+      {{ 'game.newSeed' | transloco }}
+    </button>
+    <a routerLink="/" class="btn-ghost px-3 py-2 text-xs">{{ 'app.menu' | transloco }}</a>
+  </div>
 </div>

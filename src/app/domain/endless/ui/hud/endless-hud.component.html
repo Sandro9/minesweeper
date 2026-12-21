@@ -1,0 +1,52 @@
+<header
+  class="surface-card px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 pr-24 sm:pr-28"
+>
+  <div class="flex flex-wrap items-center gap-2">
+    <a routerLink="/" class="btn-ghost px-2.5 py-1.5 text-xs sm:text-sm">
+      {{ 'app.backToMenu' | transloco }}
+    </a>
+    <div class="h-4 w-px bg-surface-border hidden sm:block"></div>
+    <h1 class="text-sm sm:text-base font-bold text-surface-text flex items-center gap-1.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-accent-strong"></span>
+      {{ 'endless.title' | transloco }}
+    </h1>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2 text-xs">
+    <div
+      class="rounded-lg border border-surface-border bg-surface-panel/75 px-2.5 py-1 tabular-nums"
+    >
+      <span class="text-surface-text-subtle mr-1">{{ 'endless.revealed' | transloco }}</span>
+      <span class="font-bold text-status-success">{{ revealedCount() }}</span>
+    </div>
+
+    <div
+      class="rounded-lg border border-surface-border bg-surface-panel/75 px-2.5 py-1 tabular-nums"
+    >
+      <span class="text-surface-text-subtle mr-1">{{ 'endless.flags' | transloco }}</span>
+      <span class="font-bold text-accent-text">{{ flagsCount() }}</span>
+    </div>
+
+    @if (mistakesCount() > 0) {
+      <div class="rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 tabular-nums">
+        <span class="text-status-danger-soft mr-1">{{ 'endless.mistakes' | transloco }}</span>
+        <span class="font-bold text-status-danger">{{ mistakesCount() }}</span>
+      </div>
+    }
+
+    <div
+      class="rounded-lg border border-surface-border bg-surface-panel/75 px-2.5 py-1 tabular-nums hidden md:block"
+    >
+      <span class="text-surface-text-subtle mr-1">{{ 'endless.chunks' | transloco }}</span>
+      <span class="font-semibold text-surface-text-secondary">{{ loadedChunkCount() }}</span>
+    </div>
+
+    @if (bestRevealed() > 0) {
+      <div
+        class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 tabular-nums text-status-warning font-semibold hidden lg:block"
+      >
+        {{ 'endless.best' | transloco: { count: bestRevealed() } }}
+      </div>
+    }
+  </div>
+</header>

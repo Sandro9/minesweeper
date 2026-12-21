@@ -1,37 +1,40 @@
 export class SeedRandom {
-    private seed: number;
+  private seed: number;
+  public readonly seedString: string;
 
-    constructor(seedString: string) {
-        // Wandelt den Seed-String in eine Zahl um, indem wir den UTF-16-Code jedes Zeichens summieren
-        this.seed = SeedRandom.stringToSeed(seedString);
-    }
+  constructor(seedString: string) {
+    this.seedString = seedString;
+    this.seed = SeedRandom.stringToSeed(seedString);
+  }
 
-    public getSeed(): number {
-        return this.seed;
-    }
+  public getSeed(): number {
+    return this.seed;
+  }
 
-    // Wandelt den Seed-String in eine Zahl um
-    private static stringToSeed(seedString: string): number {
-        let seed = 0;
-        for (let i = 0; i < seedString.length; i++) {
-            seed += seedString.charCodeAt(i);
-        }
-        return seed;
+  // FNV-1a 32-bit hash so permutations like "ab" and "ba" produce distinct seeds
+  private static stringToSeed(seedString: string): number {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < seedString.length; i++) {
+      hash ^= seedString.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
     }
+    return hash >>> 0;
+  }
 
-    // Linear Congruential Generator (LCG)
-    private lcg(): number {
-        this.seed = (this.seed * 1664525 + 1013904223) % 4294967296;
-        return this.seed / 4294967296;
-    }
+  private lcg(): number {
+    this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
+    return this.seed / 4294967296;
+  }
 
-    // Generiert eine Zufallszahl zwischen 0 und 1
-    random(): number {
-        return this.lcg();
-    }
+  public random(): number {
+    return this.lcg();
+  }
 
-    // Generiert eine Zufallszahl in einem bestimmten Bereich
-    randomInRange(min: number, max: number): number {
-        return min + this.random() * (max - min);
-    }
+  public nextInt(maxExclusive: number): number {
+    return Math.floor(this.random() * maxExclusive);
+  }
+
+  public randomInRange(min: number, max: number): number {
+    return min + this.random() * (max - min);
+  }
 }

@@ -1,22 +1,14 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { InfoBarComponent } from './domain/control/feature/info-bar/info-bar.component';
-import { DOMRendererComponent } from './domain/renderer/DOMbased/DOMRenderer/DOMRenderer.component';
+import { ThemeService } from './domain/theme/theme.service';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [
-    CommonModule, 
-    RouterOutlet, 
-    DOMRendererComponent, 
-    InfoBarComponent
-  ],
+  imports: [RouterOutlet],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  
-
+  private readonly _theme = inject(ThemeService);
 }

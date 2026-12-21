@@ -1,15 +1,61 @@
-<div class="border-1 border-solid shadow-md rounded py-3 px-8 buttonBackground text-gray-200 text-2xl font-semibold">
-    {{time() | appTime }} 
-</div>
-<button 
-    class="ml-auto mr-4 py-2 px-6 rounded buttonBackground text-gray-200 text-2xl flex flex-row gap-2 items-center justify-center"
-    [ngClass]="{'opacity-50': isFlagModeActive()}"
-    (click)="toggleFlagMode()"
->
-    <img src="assets/flag.png" class="w-6 h-6" />
-    Flag
-</button>
-<div class="border-1 border-solid shadow-md rounded py-2 px-6 buttonBackground text-gray-200 text-2xl font-semibold flex flex-row gap-2 items-center justify-center">
-    <img src="assets/bomb.png" class="w-6 h-6" />
-    {{minesCount()}}
+<div class="w-full flex flex-col gap-2.5">
+  <div class="grid grid-cols-3 gap-2 sm:gap-3 items-center">
+    <!-- Timer -->
+    <div
+      class="rounded-xl border border-surface-border bg-surface-panel/75 px-3 py-2 flex items-center justify-center sm:justify-start gap-2"
+    >
+      <span class="text-xs uppercase tracking-wider text-surface-text-subtle hidden sm:inline">{{
+        'app.time' | transloco
+      }}</span>
+      <span class="text-lg sm:text-xl font-bold tabular-nums font-mono text-surface-text">
+        {{ time() | appTime }}
+      </span>
+    </div>
+
+    <!-- Flag Mode Toggle -->
+    <button
+      type="button"
+      class="rounded-xl border px-3 py-2 text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer"
+      [class]="
+        isFlagModeActive()
+          ? 'border-accent-strong bg-accent-strong/20 text-accent-soft ring-2 ring-accent-strong/30'
+          : 'border-surface-border-strong/80 bg-surface-elevated/80 text-surface-text-secondary hover:bg-surface-muted/80 hover:text-surface-text'
+      "
+      (click)="toggleFlagMode()"
+      [attr.aria-pressed]="isFlagModeActive()"
+      [title]="'game.flagModeHint' | transloco"
+    >
+      <img src="assets/flag.png" alt="" class="w-4 h-4" />
+      <span>{{ (isFlagModeActive() ? 'app.flagOn' : 'app.flag') | transloco }}</span>
+    </button>
+
+    <!-- Remaining Mines -->
+    <div
+      class="rounded-xl border border-surface-border bg-surface-panel/75 px-3 py-2 flex items-center justify-center sm:justify-end gap-2"
+    >
+      <span class="text-xs uppercase tracking-wider text-surface-text-subtle hidden sm:inline">{{
+        'app.mines' | transloco
+      }}</span>
+      <img src="assets/bomb.png" alt="" class="w-4 h-4" />
+      <span
+        class="text-lg sm:text-xl font-bold tabular-nums font-mono"
+        [class]="remainingMines() < 0 ? 'text-status-danger' : 'text-accent-text'"
+      >
+        {{ remainingMines() }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="flex items-center gap-2.5 px-0.5">
+    <div class="h-1.5 flex-grow rounded-full bg-surface-elevated overflow-hidden">
+      <div
+        class="h-full rounded-full bg-gradient-to-r from-accent-strong to-emerald-400 transition-all duration-200"
+        [style.width.%]="progressPercent()"
+      ></div>
+    </div>
+    <span class="text-[11px] tabular-nums text-surface-text-muted shrink-0">
+      {{ revealedSafe() }}/{{ totalSafe() }} ({{ progressPercent() }}%)
+    </span>
+  </div>
 </div>

@@ -1,0 +1,43 @@
+<section class="settings-panel flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2">
+    <span class="settings-label">{{ 'settings.themeTitle' | transloco }}</span>
+    <span class="text-[11px] text-surface-text-subtle">{{ 'settings.themeHint' | transloco }}</span>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    @for (theme of themes(); track theme.id) {
+      @let active = activeThemeId() === theme.id;
+      <button
+        type="button"
+        class="rounded-xl border p-2.5 text-left transition-all duration-150 flex flex-col gap-2"
+        [class]="
+          active
+            ? 'border-accent-strong bg-accent-strong/15 text-surface-text ring-1 ring-accent-strong/30'
+            : 'border-surface-border-strong/70 bg-surface-elevated/40 text-surface-text-secondary hover:border-surface-border-strong hover:bg-surface-elevated/80'
+        "
+        [attr.aria-pressed]="active"
+        (click)="themeSelected.emit(theme.id)"
+      >
+        <div
+          class="flex items-center gap-1 rounded-lg p-1.5 border border-black/15"
+          [style.background-color]="theme.preview.base"
+          aria-hidden="true"
+        >
+          <span class="h-3.5 w-3.5 rounded-sm" [style.background-color]="theme.preview.card"></span>
+          <span class="h-3.5 w-3.5 rounded-sm" [style.background-color]="theme.preview.tile"></span>
+          <span
+            class="h-3.5 flex-1 rounded-sm"
+            [style.background-color]="theme.preview.accent"
+          ></span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xs font-semibold leading-tight">{{
+            'themes.' + theme.id + '.label' | transloco
+          }}</span>
+          <span class="text-[10px] leading-tight text-surface-text-muted">{{
+            'themes.' + theme.id + '.description' | transloco
+          }}</span>
+        </div>
+      </button>
+    }
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<nav
+  class="surface-card px-4 py-2.5 w-fit max-w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+>
+  <a routerLink="/" class="btn-ghost px-3 py-1.5 text-xs sm:text-sm">{{
+    'app.backToMenu' | transloco
+  }}</a>
+  <a routerLink="/settings" class="btn-ghost px-3 py-1.5 text-xs sm:text-sm">{{
+    'app.options' | transloco
+  }}</a>
+  <div class="h-4 w-px bg-surface-border hidden sm:block"></div>
+  <button
+    type="button"
+    class="btn-secondary px-3 py-1.5 text-xs sm:text-sm"
+    (click)="retryRequested.emit()"
+    title="R"
+  >
+    {{ 'game.retry' | transloco }}
+  </button>
+  <button
+    type="button"
+    class="btn-primary px-3 py-1.5 text-xs sm:text-sm"
+    (click)="newSeedRequested.emit()"
+    title="N"
+  >
+    {{ 'game.newSeed' | transloco }}
+  </button>
+</nav>

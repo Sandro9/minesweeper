@@ -1,0 +1,76 @@
+<section class="settings-panel flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-2">
+    <span class="settings-label">{{ 'settings.mines' | transloco }}</span>
+    <div
+      class="inline-flex rounded-lg border border-surface-border-strong/80 bg-surface-elevated/80 p-0.5 text-xs"
+    >
+      <button
+        type="button"
+        class="px-2.5 py-1 rounded-md transition-colors"
+        [class]="
+          mode() === 'count'
+            ? 'bg-accent text-accent-contrast'
+            : 'text-surface-text-muted hover:text-surface-text'
+        "
+        (click)="modeChanged.emit('count')"
+      >
+        {{ 'settings.modeCount' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="px-2.5 py-1 rounded-md transition-colors"
+        [class]="
+          mode() === 'density'
+            ? 'bg-accent text-accent-contrast'
+            : 'text-surface-text-muted hover:text-surface-text'
+        "
+        (click)="modeChanged.emit('density')"
+      >
+        {{ 'settings.modeDensity' | transloco }}
+      </button>
+    </div>
+  </div>
+
+  @if (mode() === 'count') {
+    <div class="flex items-center gap-3">
+      <input
+        type="range"
+        class="accent-slider"
+        min="1"
+        [max]="maxMines()"
+        [formControl]="mineCountControl()"
+        (input)="mineCountChanged.emit()"
+      />
+      <input
+        type="number"
+        class="input-field w-20 text-center tabular-nums px-2 py-1.5"
+        min="1"
+        [max]="maxMines()"
+        [formControl]="mineCountControl()"
+        (input)="mineCountChanged.emit()"
+      />
+    </div>
+    <p class="text-[11px] text-surface-text-subtle tabular-nums">
+      {{ 'settings.allowedMines' | transloco: { max: maxMines() } }}
+    </p>
+  } @else {
+    <div class="flex items-center gap-3">
+      <input
+        type="range"
+        class="accent-slider"
+        min="5"
+        max="40"
+        [formControl]="mineDensityControl()"
+        (input)="mineDensityChanged.emit()"
+      />
+      <div
+        class="input-field w-20 text-center tabular-nums px-2 py-1.5 flex items-center justify-center"
+      >
+        {{ mineDensity() }}%
+      </div>
+    </div>
+    <p class="text-[11px] text-surface-text-subtle tabular-nums">
+      {{ 'settings.densityResult' | transloco: { count: effectiveMines(), total: totalCells() } }}
+    </p>
+  }
+</section>

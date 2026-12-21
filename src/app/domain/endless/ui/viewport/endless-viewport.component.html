@@ -1,0 +1,48 @@
+<div
+  #viewportRef
+  class="relative w-full h-full rounded-2xl border border-surface-border bg-surface-panel/90 overflow-hidden select-none touch-none transition-colors duration-200"
+  [class.cursor-grabbing]="isDragging()"
+  [class.cursor-crosshair]="!isDragging() && flagMode()"
+  [class.cursor-grab]="!isDragging() && !flagMode()"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="pointerUpEvent.emit()"
+  (pointercancel)="onPointerLeave()"
+  (pointerleave)="onPointerLeave()"
+  (click)="onCanvasClick($event)"
+  (wheel)="onWheel($event)"
+  (contextmenu)="onContextMenu($event)"
+>
+  <canvas #canvasRef class="block w-full h-full"></canvas>
+
+  <!-- Bottom Overlay Info -->
+  <div
+    class="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]"
+  >
+    <div
+      class="px-2.5 py-1 rounded-lg bg-surface-card/90 border border-surface-border text-surface-text-muted backdrop-blur-sm"
+    >
+      {{ 'endless.hint' | transloco }}
+    </div>
+
+    <div
+      class="pointer-events-auto flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-card/90 border border-surface-border font-mono text-surface-text-secondary backdrop-blur-sm"
+      (pointerdown)="$event.stopPropagation()"
+      (click)="$event.stopPropagation()"
+      (contextmenu)="$event.stopPropagation()"
+    >
+      <span>{{ 'endless.coords' | transloco: centerCoords() }}</span>
+      <span class="text-surface-border-strong">|</span>
+      <button
+        type="button"
+        class="hover:text-accent-text transition-colors cursor-pointer"
+        (click)="copySeedRequested.emit()"
+      >
+        {{ 'app.seed' | transloco }}: {{ seed() }}
+        @if (seedCopied()) {
+          <span class="text-status-success font-sans ml-1">✓</span>
+        }
+      </button>
+    </div>
+  </div>
+</div>
